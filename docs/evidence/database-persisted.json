@@ -1,0 +1,19 @@
+{
+  "schema": "CREATE TABLE \"Books\" (\n\"Id\" integer primary key autoincrement not null ,\n\"Title\" varchar(180) not null ,\n\"Author\" varchar(120) not null ,\n\"AuthorEmail\" varchar(254) not null ,\n\"Isbn\" varchar(13) not null )",
+  "rows": [
+    [
+      1,
+      "Clean Code",
+      "Robert C. Martin",
+      "autor@example.com",
+      "9780132350884"
+    ],
+    [
+      2,
+      "The Pragmatic Programmer",
+      "David Thomas",
+      "autor2@example.com",
+      "9780135957059"
+    ]
+  ]
+}

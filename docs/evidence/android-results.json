@@ -1,0 +1,19 @@
+{
+  "passed": 13,
+  "checks": [
+    "APK nativo instalado e biblioteca inicialmente vazia",
+    "Campos obrigatórios rejeitados no formulário nativo",
+    "Cadastro de dois livros reais no SQLite com feedback de sucesso",
+    "Registros preservados após encerrar e reabrir o processo Android",
+    "Edição de livro pela interface nativa",
+    "Pesquisa por autor, ISBN e título",
+    "Ordenação alfabética reversível",
+    "Exclusão exige confirmação; cancelar preserva e confirmar remove o registro",
+    "Créditos com dupla, prontuários, disciplina e IFSP",
+    "Tema escuro do dispositivo aplicado às telas MAUI",
+    "Permissão Android negada gera feedback e não inventa coordenadas",
+    "GPS desativado tratado pelo serviço nativo",
+    "API nativa de geolocalização retorna latitude/longitude fornecidas explicitamente ao emulador"
+  ],
+  "locationEvidence": "Emulador Android: coordenadas de teste -23.884, -46.425; GPS físico não validado."
+}

@@ -130,13 +130,15 @@ adb install -r CAMINHO_DO_APK_SIGNED.apk
 adb shell monkey -p br.edu.ifsp.bookshelf -c android.intent.category.LAUNCHER 1
 ```
 
-`adb install -r` atualiza a instalação preservando os livros. Desinstalar o aplicativo ou limpar seus dados remove o banco local.
+`adb install -r` atualiza a instalação preservando os livros quando os APKs utilizam a mesma chave de assinatura. Builds Debug de runners diferentes podem ter chaves diferentes; para atualizar sem reinstalar, mantenha a mesma chave local. Desinstalar o aplicativo ou limpar seus dados remove o banco local.
 
 No Linux/macOS, use os mesmos comandos dotnet, apontando `AndroidSdkDirectory` e `JavaSdkDirectory` para seus diretórios. O projeto entregue tem alvo Android; não depende de ferramentas iOS ou macOS.
 
 ### APK da integração contínua
 
 A execução aprovada em [Actions](https://github.com/matheuscorreiafranca/CBPRDM_P2/actions/workflows/validate.yml) disponibiliza o artefato **android-app-and-evidence**, com APK Debug assinado, capturas e relatórios. O APK da automação usa arquitetura x86_64 para o emulador. Para um celular ARM64, compile com `-p:RuntimeIdentifier=android-arm64` ou use o build padrão para os destinos Android configurados pelo SDK.
+
+Para celulares ARM64, o workflow [**Build Android phone APK**](https://github.com/matheuscorreiafranca/CBPRDM_P2/actions/workflows/phone.yml) gera o artefato **BookShelf-Android-ARM64**. Abra uma execução aprovada, baixe o artefato, extraia o APK e instale no aparelho autorizando a instalação dessa origem. Trata-se de uma compilação de desenvolvimento; não é uma publicação na Play Store.
 
 ## Arquitetura
 
@@ -211,9 +213,13 @@ O workflow compila o APK e instala a aplicação em emulador Android. `tools/and
 
 Resultados comprovados e limites do ambiente: [docs/VALIDACAO.md](docs/VALIDACAO.md).
 
+**Validação funcional:** 23 testes Core aprovados e 13 grupos de verificações no APK nativo, incluindo leitura do banco real após reiniciar o processo Android, permissão negada, GPS desligado e coordenadas obtidas pelo provedor do emulador.
+
 ## Apresentação em vídeo
 
-1. [**BookShelf — apresentação dos requisitos, MP4**](docs/video/BookShelf-apresentacao.mp4): aplicativo, CRUD, SQLite, layout, dupla e localização, com legendas.
+![Capa da apresentação do BookShelf Mobile](docs/images/apresentacao-capa.png)
+
+1. [**BookShelf — apresentação dos requisitos, MP4, 1min54s**](docs/video/BookShelf-apresentacao.mp4): aplicativo, CRUD, SQLite, layout, dupla e localização, com legendas em Full HD (1920 × 1080).
 2. [**BookShelf — percurso nativo no Android, MP4**](docs/video/BookShelf-percurso-nativo.mp4): gravação da tela do emulador enquanto a automação interage com o APK real. Os segmentos são unidos para respeitar o limite de gravação do Android.
 
 As capturas e os vídeos representam a aplicação nativa executada. Não são protótipos em HTML nem substituem o APK. O [roteiro da demonstração](docs/DEMONSTRACAO.md) orienta a apresentação ao professor.
