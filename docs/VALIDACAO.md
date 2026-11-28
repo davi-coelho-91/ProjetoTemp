@@ -42,6 +42,7 @@ Nos testes de ViewModel, apenas os diálogos, navegação e a fronteira nativa d
 - A política de Controle de Aplicativo do Windows local bloqueia o carregamento das DLLs recém-compiladas no runner de testes. O comando local não conseguiu descobrir/executar testes; esse resultado não foi contado como aprovação. Os 23 testes foram efetivamente executados em Linux no GitHub Actions.
 - O Android SDK e um emulador não estavam configurados localmente. O build local do app parou com XA5300, ausência de Android SDK. O APK foi compilado no runner com as ferramentas apropriadas.
 - O emulador fornece coordenadas de teste explicitamente configuradas. Uma posição obtida nesse ambiente não constitui validação de medição física de GPS. Precisão real, comportamento de fabricantes e hardware de um telefone exigem teste presencial.
+- Timeout, cancelamento e recurso indisponível foram verificados nos ViewModels com adaptador de teste; a ocorrência dessas condições no serviço nativo não foi exercitada. A alternância de temas foi validada mudando o tema do Android; o seletor manual e a persistência dessa preferência não tiveram um percurso automatizado completo.
 - Os dados de livros inseridos na apresentação são exemplos cadastrados pela automação; endereços `example.com` não são contatos reais dos autores.
 - O projeto contém somente alvo Android. iOS, macOS e Windows MAUI não foram solicitados como prioridade e não foram implementados/validados.
 
