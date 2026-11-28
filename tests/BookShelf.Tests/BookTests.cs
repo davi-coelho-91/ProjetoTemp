@@ -10,7 +10,7 @@ public sealed class BookTests : IAsyncLifetime
     private BookRepository repository = null!;
     public Task InitializeAsync() { repository = new BookRepository(path); return Task.CompletedTask; }
     public async Task DisposeAsync() { await repository.DisposeAsync(); if (File.Exists(path)) File.Delete(path); }
-    private static Book Book(string title = "Dom Casmurro", string author = "Machado de Assis", string isbn = "9788535914849") => new() { Title = title, Author = author, AuthorEmail = "autor@example.com", Isbn = isbn };
+    private static Book SampleBook(string title = "Dom Casmurro", string author = "Machado de Assis", string isbn = "9788535914849") => new() { Title = title, Author = author, AuthorEmail = "autor@example.com", Isbn = isbn };
 
     [Theory]
     [InlineData("9788535914849", true)] [InlineData("978-85-359-1484-9", true)]
@@ -23,16 +23,16 @@ public sealed class BookTests : IAsyncLifetime
     [Fact] public void ValidatesRequiredFieldsAndEmail()
     {
         var errors = BookValidation.Validate(new Book()); Assert.Equal(4, errors.Count);
-        var book = Book(); book.AuthorEmail = "invalid@address"; Assert.Contains(nameof(Book.AuthorEmail), BookValidation.Validate(book).Keys);
+        var book = SampleBook(); book.AuthorEmail = "invalid@address"; Assert.Contains(nameof(Book.AuthorEmail), BookValidation.Validate(book).Keys);
         book.AuthorEmail = "Nome <autor@example.com>"; Assert.Contains(nameof(Book.AuthorEmail), BookValidation.Validate(book).Keys);
         book.AuthorEmail = "autor@example.com"; Assert.Empty(BookValidation.Validate(book));
     }
 
     [Fact] public async Task SqliteCrudPersistsAcrossConnections()
     {
-        var book = Book(); await repository.SaveAsync(book); Assert.True(book.Id > 0);
+        var book = SampleBook(); await repository.SaveAsync(book); Assert.True(book.Id > 0);
         Assert.Equal(book.Title, (await repository.FindAsync(book.Id))!.Title);
-        book.Title = "Dom Casmurro — edição revisada"; await repository.SaveAsync(book);
+        book.Title = "Dom Casmurro â€” ediÃ§Ã£o revisada"; await repository.SaveAsync(book);
         await repository.DisposeAsync(); repository = new BookRepository(path);
         var persisted = await repository.FindAsync(book.Id); Assert.Equal(book.Title, persisted!.Title);
         Assert.Equal(book.AuthorEmail, persisted.AuthorEmail); Assert.Equal(book.Isbn, persisted.Isbn);
@@ -43,17 +43,17 @@ public sealed class BookTests : IAsyncLifetime
     {
         await Assert.ThrowsAsync<ValidationException>(() => repository.SaveAsync(new Book()));
         Assert.Empty(await repository.ListAsync());
-        var book = Book(); book.Isbn = "978-85-359-1484-9"; book.Title = "  Dom Casmurro  ";
+        var book = SampleBook(); book.Isbn = "978-85-359-1484-9"; book.Title = "  Dom Casmurro  ";
         await repository.SaveAsync(book); var result = await repository.FindAsync(book.Id);
         Assert.Equal("9788535914849", result!.Isbn); Assert.Equal("Dom Casmurro", result.Title);
     }
 
     [Fact] public async Task LibrarySearchSortAndDashboardAreDynamic()
     {
-        await repository.SaveAsync(Book("Zebra", "Autor A")); await repository.SaveAsync(Book("Árvore", "Autor B", "9780132350884"));
-        await repository.SaveAsync(Book("Brasil", "Autor A"));
+        await repository.SaveAsync(SampleBook("Zebra", "Autor A")); await repository.SaveAsync(SampleBook("Ãrvore", "Autor B", "9780132350884"));
+        await repository.SaveAsync(SampleBook("Brasil", "Autor A"));
         var vm = new LibraryViewModel(repository, new Dialogs(), new Navigation()); await vm.LoadCommand.ExecuteAsync(null);
-        Assert.Equal(3, vm.BookCount); Assert.Equal(2, vm.AuthorCount); Assert.Equal("Árvore", vm.Books[0].Title);
+        Assert.Equal(3, vm.BookCount); Assert.Equal(2, vm.AuthorCount); Assert.Equal("Ãrvore", vm.Books[0].Title);
         vm.Search = "arvore"; Assert.Single(vm.Books);
         vm.Search = "Autor A"; Assert.Equal(2, vm.Books.Count);
         vm.Search = "978-0-13-235088-4"; Assert.Single(vm.Books);
@@ -62,11 +62,11 @@ public sealed class BookTests : IAsyncLifetime
 
     [Fact] public async Task DeleteRequiresConfirmation()
     {
-        var book = Book(); await repository.SaveAsync(book); var dialogs = new Dialogs();
+        var book = SampleBook(); await repository.SaveAsync(book); var dialogs = new Dialogs();
         var vm = new LibraryViewModel(repository, dialogs, new Navigation()); await vm.LoadCommand.ExecuteAsync(null);
         await vm.DeleteCommand.ExecuteAsync(book); Assert.Single(await repository.ListAsync());
         dialogs.Confirmed = true; await vm.DeleteCommand.ExecuteAsync(book); Assert.Empty(await repository.ListAsync());
-        Assert.Equal("Livro excluído com sucesso.", vm.Message);
+        Assert.Equal("Livro excluÃ­do com sucesso.", vm.Message);
     }
 
     [Fact] public async Task FormShowsValidationThenSavesAndEdits()
@@ -80,18 +80,18 @@ public sealed class BookTests : IAsyncLifetime
     }
 
     [Theory] [InlineData(LocationState.PermissionDenied, "negado")] [InlineData(LocationState.Disabled, "desativada")]
-    [InlineData(LocationState.Unavailable, "Não foi possível")] [InlineData(LocationState.Timeout, "demorou")]
+    [InlineData(LocationState.Unavailable, "NÃ£o foi possÃ­vel")] [InlineData(LocationState.Timeout, "demorou")]
     [InlineData(LocationState.Cancelled, "cancelada")]
     public async Task LocationFailureHasHonestFeedback(LocationState state, string expected)
     {
         var vm = new LocationViewModel(new LocationProvider(new DeviceLocation(state)));
-        await vm.LocateCommand.ExecuteAsync(null); Assert.Contains(expected, vm.Message); Assert.Equal("—", vm.Latitude); Assert.False(vm.IsBusy);
+        await vm.LocateCommand.ExecuteAsync(null); Assert.Contains(expected, vm.Message); Assert.Equal("â€”", vm.Latitude); Assert.False(vm.IsBusy);
     }
 
     [Fact] public async Task LocationSuccessDisplaysCoordinatesAndAccuracy()
     {
         var vm = new LocationViewModel(new LocationProvider(new DeviceLocation(LocationState.Success, -23.88, -46.42, 12)));
-        await vm.LocateCommand.ExecuteAsync(null); Assert.Equal("-23.880000°", vm.Latitude); Assert.Equal("-46.420000°", vm.Longitude); Assert.Contains("12", vm.Accuracy);
+        await vm.LocateCommand.ExecuteAsync(null); Assert.Equal("-23.880000Â°", vm.Latitude); Assert.Equal("-46.420000Â°", vm.Longitude); Assert.Contains("12", vm.Accuracy);
     }
     // Test-only adapters isolate user interaction and the native GPS boundary. App DI uses native implementations.
     private class Dialogs : IUserDialogs

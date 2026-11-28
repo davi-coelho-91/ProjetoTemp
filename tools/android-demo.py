@@ -14,6 +14,9 @@ for folder in (IMAGES, VIDEOS, ARTIFACTS): folder.mkdir(parents=True, exist_ok=T
 PACKAGE = 'br.edu.ifsp.bookshelf'
 checks = []
 recording = None
+recording_started = 0
+recording_number = 0
+segments = []
 
 def adb(*args, binary=False, check=True):
     result = subprocess.run(['adb', *map(str,args)], capture_output=True, timeout=45)
@@ -66,6 +69,8 @@ def fill(label,value,clear=0):
     adb('shell','input','keyevent','KEYCODE_BACK');time.sleep(.3)
 
 def screenshot(name,delay=1):
+    if recording and time.monotonic()-recording_started > 110:
+        stop_recording();start_recording()
     time.sleep(delay);(IMAGES/(name+'.png')).write_bytes(adb('exec-out','screencap','-p',binary=True))
     (ARTIFACTS/(name+'.xml')).write_text(ET.tostring(dump(),encoding='unicode'),encoding='utf-8')
 
@@ -73,8 +78,9 @@ def start_app():
     adb('shell','monkey','-p',PACKAGE,'-c','android.intent.category.LAUNCHER','1');time.sleep(4)
 
 def start_recording():
-    global recording
-    recording=subprocess.Popen(['adb','shell','screenrecord','--bit-rate','3000000','--time-limit','180','/sdcard/bookshelf-native.mp4'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    global recording,recording_started,recording_number
+    recording_number+=1;recording_started=time.monotonic()
+    recording=subprocess.Popen(['adb','shell','screenrecord','--bit-rate','3000000','--time-limit','180',f'/sdcard/bookshelf-native-{recording_number}.mp4'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
     time.sleep(1)
 
 def stop_recording():
@@ -83,8 +89,16 @@ def stop_recording():
         adb('shell','pkill','-2','screenrecord',check=False)
         try: recording.wait(timeout=10)
         except subprocess.TimeoutExpired: recording.terminate()
-        adb('pull','/sdcard/bookshelf-native.mp4',str(VIDEOS/'BookShelf-percurso-nativo.mp4'),check=False)
+        target=ARTIFACTS/f'android-segment-{recording_number}.mp4'
+        adb('pull',f'/sdcard/bookshelf-native-{recording_number}.mp4',str(target),check=False)
+        if target.exists() and target.stat().st_size>0: segments.append(target)
         recording=None
+
+def compose_recording():
+    if not segments:return
+    concat=ARTIFACTS/'native-segments.txt'
+    concat.write_text('\n'.join(f"file '{p.as_posix()}'" for p in segments))
+    subprocess.run(['ffmpeg','-y','-f','concat','-safe','0','-i',str(concat),'-c','copy','-movflags','+faststart',str(VIDEOS/'BookShelf-percurso-nativo.mp4')],check=True,capture_output=True)
 
 def save_book(title,author,email,isbn):
     tap('Novo livro',exact=False);top()
@@ -137,6 +151,7 @@ try:
     adb('shell','cmd','uimode','night','yes');tap('Biblioteca',exact=False);top();screenshot('library-dark');checks.append('Tema escuro do dispositivo aplicado às telas MAUI')
     adb('shell','cmd','uimode','night','no');time.sleep(1)
     stop_recording()
+    start_recording()
     # Native location service, including the runtime permission dialog and GPS disabled state.
     tap('Localização',exact=False);top();screenshot('location-initial')
     tap('Locate',scroll=True)
@@ -166,3 +181,4 @@ except Exception:
     raise
 finally:
     stop_recording()
+    compose_recording()
