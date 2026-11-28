@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="BookShelf.App.AppShell" FlyoutBehavior="Disabled" Shell.NavBarIsVisible="False" Shell.TabBarBackgroundColor="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}" Shell.TabBarTitleColor="{AppThemeBinding Light={StaticResource Emerald}, Dark={StaticResource Mint}}" Shell.TabBarUnselectedColor="{AppThemeBinding Light=#879182, Dark=#88968A}">
+ <TabBar><ShellContent x:Name="LibraryContent" Title="Biblioteca" Route="biblioteca" Icon="library.png"/><ShellContent x:Name="FormContent" Title="Novo livro" Route="cadastro" Icon="add.png"/><ShellContent x:Name="LocationContent" Title="Localização" Route="localizacao" Icon="location.png"/><ShellContent x:Name="CreditsContent" Title="Créditos" Route="creditos" Icon="credits.png"/></TabBar>
+</Shell>

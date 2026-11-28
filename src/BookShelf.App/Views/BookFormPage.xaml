@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" xmlns:vm="clr-namespace:BookShelf.Core.ViewModels;assembly=BookShelf.Core" x:Class="BookShelf.App.Views.BookFormPage" x:DataType="vm:BookFormViewModel" Title="Livro" Shell.NavBarIsVisible="False">
+ <ScrollView><VerticalStackLayout Padding="24,24,24,32" Spacing="12">
+  <Label Text="CUIDE DA SUA COLEÇÃO" Style="{StaticResource Eyebrow}"/>
+  <Label Text="{Binding PageTitle}" Style="{StaticResource Heading}" Margin="0,2,0,0"/>
+  <Label Text="Preencha os detalhes. Cada livro merece seu lugar." Style="{StaticResource Muted}" Margin="0,0,0,10"/>
+  <Border Padding="18"><VerticalStackLayout Spacing="8">
+   <Label Text="Nome do livro" Style="{StaticResource FieldLabel}"/><Entry Text="{Binding Title}" Placeholder="Ex.: Dom Casmurro" MaxLength="180" ReturnType="Next" AutomationId="BookTitle"/><Label Text="{Binding TitleError}" Style="{StaticResource FieldError}" AutomationId="TitleError"/>
+   <BoxView HeightRequest="1" Color="{AppThemeBinding Light={StaticResource LineLight}, Dark={StaticResource LineDark}}"/>
+   <Label Text="Nome do autor" Style="{StaticResource FieldLabel}"/><Entry Text="{Binding Author}" Placeholder="Quem escreveu esta história?" MaxLength="120" AutomationId="BookAuthor"/><Label Text="{Binding AuthorError}" Style="{StaticResource FieldError}"/>
+   <BoxView HeightRequest="1" Color="{AppThemeBinding Light={StaticResource LineLight}, Dark={StaticResource LineDark}}"/>
+   <Label Text="E-mail do autor" Style="{StaticResource FieldLabel}"/><Entry Text="{Binding AuthorEmail}" Placeholder="autor@exemplo.com" Keyboard="Email" IsSpellCheckEnabled="False" IsTextPredictionEnabled="False" MaxLength="254" AutomationId="BookEmail"/><Label Text="{Binding EmailError}" Style="{StaticResource FieldError}" AutomationId="EmailError"/>
+   <BoxView HeightRequest="1" Color="{AppThemeBinding Light={StaticResource LineLight}, Dark={StaticResource LineDark}}"/>
+   <Label Text="ISBN" Style="{StaticResource FieldLabel}"/><Entry Text="{Binding Isbn}" Placeholder="ISBN-10 ou ISBN-13" MaxLength="25" IsSpellCheckEnabled="False" IsTextPredictionEnabled="False" AutomationId="BookIsbn"/><Label Text="{Binding IsbnError}" Style="{StaticResource FieldError}" AutomationId="IsbnError"/><Label Text="Aceitamos espaços e hífens. O dígito verificador é validado automaticamente." Style="{StaticResource Muted}" FontSize="11"/>
+  </VerticalStackLayout></Border>
+  <Label Text="{Binding Error}" Style="{StaticResource FieldError}" AutomationId="FormError"/>
+  <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}"/>
+  <Button Text="{Binding SubmitLabel}" Command="{Binding SaveCommand}" AutomationId="SaveBook"/>
+  <Button Text="Voltar à biblioteca" Command="{Binding CancelCommand}" Style="{StaticResource SecondaryButton}"/>
+  <Label Text="SEUS LIVROS FICAM SALVOS NESTE DISPOSITIVO." HorizontalTextAlignment="Center" FontSize="8" CharacterSpacing="1.2" Margin="0,12" TextColor="{AppThemeBinding Light={StaticResource MutedLight}, Dark={StaticResource MutedDark}}"/>
+ </VerticalStackLayout></ScrollView>
+</ContentPage>
