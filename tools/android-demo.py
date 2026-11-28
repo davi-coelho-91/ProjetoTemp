@@ -69,6 +69,7 @@ def fill(label,value,clear=0):
     adb('shell','input','keyevent','KEYCODE_BACK');time.sleep(.3)
 
 def screenshot(name,delay=1):
+    print('Capturing native screen: '+name,flush=True)
     if recording and time.monotonic()-recording_started > 110:
         stop_recording();start_recording()
     time.sleep(delay);(IMAGES/(name+'.png')).write_bytes(adb('exec-out','screencap','-p',binary=True))
