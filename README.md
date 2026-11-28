@@ -220,7 +220,7 @@ Resultados comprovados e limites do ambiente: [docs/VALIDACAO.md](docs/VALIDACAO
 ![Capa da apresentação do BookShelf Mobile](docs/images/apresentacao-capa.png)
 
 1. [**BookShelf — apresentação dos requisitos, MP4, 1min54s**](docs/video/BookShelf-apresentacao.mp4): aplicativo, CRUD, SQLite, layout, dupla e localização, com legendas em Full HD (1920 × 1080).
-2. [**BookShelf — percurso nativo no Android, MP4**](docs/video/BookShelf-percurso-nativo.mp4): gravação da tela do emulador enquanto a automação interage com o APK real. Os segmentos são unidos para respeitar o limite de gravação do Android.
+2. [**BookShelf — percurso nativo no Android, MP4, 5min12s**](docs/video/BookShelf-percurso-nativo.mp4): gravação da tela do emulador enquanto a automação interage com o APK real. Os segmentos são unidos para respeitar o limite de gravação do Android.
 
 As capturas e os vídeos representam a aplicação nativa executada. Não são protótipos em HTML nem substituem o APK. O [roteiro da demonstração](docs/DEMONSTRACAO.md) orienta a apresentação ao professor.
 

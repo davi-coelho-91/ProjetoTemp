@@ -11,13 +11,16 @@ Data: **28/11/2026**, fuso America/Sao_Paulo.
 | Restore do app | Aprovado localmente |
 | Build do Core | Aprovado localmente, sem erros |
 | Build do APK Android | Aprovado no GitHub Actions com JDK 17 e Android SDK API 34 |
+| APK ARM64 para celulares | Build aprovado; artefato `BookShelf-Android-ARM64` disponível na execução específica |
 | Testes Core | **23 executados, 23 aprovados**, com arquivos SQLite reais |
 | Percurso nativo no Android | **13 grupos funcionais aprovados**: CRUD, reinício, pesquisa, ordenação, créditos, tema e localização |
 | Script PowerShell | Sintaxe verificada com o parser do PowerShell |
+| Apresentação MP4 | 114 segundos, H.264, 1920 × 1080; decodificada integralmente sem erros |
+| Percurso nativo MP4 | 312 segundos, H.264; gravação real do APK, decodificada integralmente sem erros |
 
-Execução dos testes e build: [Actions 46164483387](https://github.com/matheuscorreiafranca/CBPRDM_P2/actions/runs/46164483387), commit `71f6dc3924359694a188cb4875d01af4fc681af5`.
+**Execução integrada aprovada:** [Actions 46165339022](https://github.com/matheuscorreiafranca/CBPRDM_P2/actions/runs/46165339022), commit `d899fc6042147b30fb58b531d4321160fb2e9503`. Inclui os 23 testes Core, build do APK, instalação e os 13 grupos funcionais no Android, captura das telas e união da gravação nativa em MP4.
 
-Essa execução concluiu todas as verificações do APK e registrou o relatório Android. O passo foi marcado como falha pela ausência de FFmpeg na etapa final de união dos vídeos; o workflow foi corrigido para instalar a dependência. A primeira execução também concluiu o percurso nativo: [job Android aprovado](https://github.com/matheuscorreiafranca/CBPRDM_P2/actions/runs/46164295260/job/141038292534).
+**Build ARM64 aprovado:** [Actions 46166119744](https://github.com/matheuscorreiafranca/CBPRDM_P2/actions/runs/46166119744). A compilação para celular foi verificada; instalação e execução em hardware físico não foram realizadas.
 
 ## O que os testes verificam
 

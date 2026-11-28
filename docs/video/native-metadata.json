@@ -1,0 +1,12 @@
+{
+  "file": "docs/video/BookShelf-percurso-nativo.mp4",
+  "seconds": 312.17,
+  "resolution": "720x1560",
+  "codec": "H.264",
+  "source": "Gravação da tela do APK real no emulador Android; segmentos unidos respeitando o limite de screenrecord",
+  "authors": [
+    "Matheus Correia de França — cb3030318",
+    "Davi Leite Coelho — cb303142x"
+  ],
+  "location": "Coordenadas de teste fornecidas ao provedor Android virtual; GPS físico não validado"
+}
