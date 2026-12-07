@@ -15,7 +15,7 @@ Fonte: [CBTPRDM_PROVA_2.pdf](CBTPRDM_PROVA_2.pdf), página única, lida integral
 | Listar todos os cadastros | CollectionView ligada a ObservableCollection | Biblioteca recarrega ao aparecer e ao atualizar |
 | Salvar em SQLite | `sqlite-net-pcl`, arquivo `bookshelf.db3`, tabela `Books` | Encerrar/reabrir o processo; ler cópia do banco real |
 | Layout considerado na avaliação | Identidade editorial, verde/creme/grafite, cards e dashboard | Capturas nos temas claro e escuro |
-| Identificar dupla dentro do aplicativo | `CreditsPage.xaml` | Matheus Correia de França — cb3030318; Davi Leite Coelho — cb303142x |
+| Identificar dupla dentro do aplicativo | `CreditsPage.xaml` | Davi Leite Coelho — CB303142X; Matheus Penteado de Barros — prontuário a informar |
 | Botão para localização atual, condição de nota máxima | Botão `Minha localização`, `DeviceLocationService`, `Geolocation.Default.GetLocationAsync` | Latitude, longitude, precisão quando disponível; permissão nativa Android |
 
 ## Requisitos adicionais do pedido

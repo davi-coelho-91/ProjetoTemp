@@ -20,12 +20,14 @@
 
 </div>
 
-## Autores
+## Equipe da adaptação
 
 | Integrante | Prontuário |
 | --- | --- |
-| **Matheus Correia de França** | **cb3030318** |
-| **Davi Leite Coelho** | **cb303142x** |
+| **Davi Leite Coelho** | **CB303142X** |
+| **Matheus Penteado de Barros** | A informar |
+
+O projeto original BookShelf é de Matheus Correia de França e Davi Leite Coelho. As capturas deste README são da versão original.
 
 **CBTPRDM – ADS 671 · Professor Wellington Tuler Moraes**  
 Instituto Federal de Educação, Ciência e Tecnologia de São Paulo — Campus Cubatão.
@@ -55,7 +57,7 @@ A [prova de uma página](docs/CBTPRDM_PROVA_2.pdf) foi lida integralmente, inclu
 
 ## Interface
 
-Uma identidade editorial com verde-esmeralda, creme e grafite, tipografia serifada nos títulos e navegação inferior entre **Biblioteca**, **Novo livro**, **Localização** e **Créditos**. O layout é composto por controles MAUI nativos; não utiliza WebView ou páginas web para representar o aplicativo.
+Uma identidade editorial com azul-índigo, branco e grafite azulado, tipografia serifada nos títulos e navegação inferior entre **Biblioteca**, **Novo livro**, **Localização** e **Créditos**. O layout é composto por controles MAUI nativos; não utiliza WebView ou páginas web para representar o aplicativo.
 
 <div align="center">
 <img src="docs/images/form-filled.png" width="285" alt="Formulário de cadastro" />
@@ -216,6 +218,8 @@ Resultados comprovados e limites do ambiente: [docs/VALIDACAO.md](docs/VALIDACAO
 **Validação funcional:** 23 testes Core aprovados e 13 grupos de verificações no APK nativo, incluindo leitura do banco real após reiniciar o processo Android, permissão negada, GPS desligado e coordenadas obtidas pelo provedor do emulador.
 
 ## Apresentação em vídeo
+
+A [apresentação da adaptação](docs/video/BookShelf-adaptacao.mp4) usa capturas de uma execução anterior. A gravação nativa abaixo documenta a versão original.
 
 ![Capa da apresentação do BookShelf Mobile](docs/images/apresentacao-capa.png)
 

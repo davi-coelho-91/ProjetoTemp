@@ -57,6 +57,7 @@ public sealed class BookTests : IAsyncLifetime
         vm.Search = "arvore"; Assert.Single(vm.Books);
         vm.Search = "Autor A"; Assert.Equal(2, vm.Books.Count);
         vm.Search = "978-0-13-235088-4"; Assert.Single(vm.Books);
+        vm.Search = "---"; Assert.Empty(vm.Books);
         vm.Search = ""; vm.ToggleSortCommand.Execute(null); Assert.Equal("Zebra", vm.Books[0].Title);
     }
 

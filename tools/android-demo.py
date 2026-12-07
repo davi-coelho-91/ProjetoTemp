@@ -146,7 +146,7 @@ try:
     tap('Excluir',scroll=True);tap('Excluir',exact=True);time.sleep(1)
     assert len(export_database('database-after-delete'))==1
     checks.append('Exclusão exige confirmação; cancelar preserva e confirmar remove o registro')
-    tap('Créditos',exact=False);top();screenshot('credits');find('Matheus Correia de França',scroll=True);find('Davi Leite Coelho',scroll=True)
+    tap('Créditos',exact=False);top();screenshot('credits');find('Matheus Penteado de Barros',scroll=True);find('Davi Leite Coelho',scroll=True)
     checks.append('Créditos com dupla, prontuários, disciplina e IFSP')
     # Android system theme changes exercise AppThemeBinding. Persisted explicit theme starts at system.
     adb('shell','cmd','uimode','night','yes');tap('Biblioteca',exact=False);top();screenshot('library-dark');checks.append('Tema escuro do dispositivo aplicado às telas MAUI')

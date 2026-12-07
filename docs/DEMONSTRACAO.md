@@ -1,7 +1,8 @@
 # Roteiro — BookShelf Mobile
 
-**Matheus Correia de França — cb3030318**  
-**Davi Leite Coelho — cb303142x**  
+Equipe da adaptação: **Davi Leite Coelho — CB303142X** e **Matheus Penteado de Barros**.
+
+Projeto original: Matheus Correia de França e Davi Leite Coelho.
 CBTPRDM – ADS 671 · IFSP Campus Cubatão · Professor Wellington Tuler Moraes
 
 ## Apresentação

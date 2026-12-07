@@ -8,7 +8,7 @@ using CommunityToolkit.Mvvm.Input;
 namespace BookShelf.Core.ViewModels;
 public partial class LibraryViewModel(IBookRepository repository, IUserDialogs dialogs, IAppNavigation navigation) : ObservableObject
 {
-    private List<Book> allBooks = [];
+    private List<Book> catalogBooks = [];
     public ObservableCollection<Book> Books { get; } = [];
     [ObservableProperty] private string search = "";
     [ObservableProperty] private bool descending;
@@ -22,9 +22,20 @@ public partial class LibraryViewModel(IBookRepository repository, IUserDialogs d
     partial void OnDescendingChanged(bool value) { Filter(); OnPropertyChanged(nameof(SortLabel)); }
     private void Filter()
     {
-        var filtered = allBooks.Where(b => Contains(b.Title, Search.Trim()) || Contains(b.Author, Search.Trim()) || Contains(b.Isbn, BookValidation.NormalizeIsbn(Search.Trim())));
-        filtered = Descending ? filtered.OrderByDescending(b => b.Title, StringComparer.CurrentCultureIgnoreCase) : filtered.OrderBy(b => b.Title, StringComparer.CurrentCultureIgnoreCase);
-        Books.Clear(); foreach (var book in filtered) Books.Add(book);
+        var query = Search.Trim();
+        var isbnQuery = BookValidation.NormalizeIsbn(query);
+        var matchingBooks = catalogBooks.Where(book =>
+            Contains(book.Title, query) ||
+            Contains(book.Author, query) ||
+            (isbnQuery.Length > 0 && Contains(book.Isbn, isbnQuery)));
+        var titleComparer = StringComparer.CurrentCultureIgnoreCase;
+        var orderedBooks = Descending
+            ? matchingBooks.OrderByDescending(book => book.Title, titleComparer)
+            : matchingBooks.OrderBy(book => book.Title, titleComparer);
+
+        Books.Clear();
+        foreach (var book in orderedBooks)
+            Books.Add(book);
         OnPropertyChanged(nameof(ResultLabel));
     }
     private static bool Contains(string text, string query) => CultureInfo.CurrentCulture.CompareInfo.IndexOf(text, query, CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace) >= 0;
@@ -41,8 +52,8 @@ public partial class LibraryViewModel(IBookRepository repository, IUserDialogs d
     }
     private async Task RefreshAsync()
     {
-        allBooks = await repository.ListAsync(); BookCount = allBooks.Count;
-        AuthorCount = allBooks.Select(b => b.Author.Trim()).Distinct(StringComparer.CurrentCultureIgnoreCase).Count(); Filter();
+        catalogBooks = await repository.ListAsync(); BookCount = catalogBooks.Count;
+        AuthorCount = catalogBooks.Select(b => b.Author.Trim()).Distinct(StringComparer.CurrentCultureIgnoreCase).Count(); Filter();
     }
     [RelayCommand] private async Task DeleteAsync(Book book)
     {

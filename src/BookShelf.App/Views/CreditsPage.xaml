@@ -4,8 +4,15 @@
   <Label Text="FEITO POR QUEM ACREDITA EM HISTÓRIAS" Style="{StaticResource Eyebrow}"/>
   <Label Text="Pequena estante.&#10;Grandes ideias." Style="{StaticResource Heading}"/>
   <Border Padding="24"><VerticalStackLayout Spacing="12"><Image Source="library.png" WidthRequest="44" HeightRequest="44" HorizontalOptions="Start"/><Label Text="BookShelf" FontFamily="serif" FontSize="31"/><Label Text="Sua biblioteca pessoal, sempre por perto." Style="{StaticResource Muted}"/><Label Text="PROVA FINAL · CBTPRDM" Style="{StaticResource Eyebrow}" Margin="0,8,0,0"/></VerticalStackLayout></Border>
-  <Label Text="A dupla por trás da estante" FontFamily="serif" FontSize="23"/>
-  <Border Padding="20"><VerticalStackLayout Spacing="8"><Label Text="Matheus Correia de França" FontSize="18" FontFamily="serif"/><Label Text="Prontuário: cb3030318" Style="{StaticResource Muted}"/><BoxView HeightRequest="1" Color="{AppThemeBinding Light={StaticResource LineLight}, Dark={StaticResource LineDark}}" Margin="0,9"/><Label Text="Davi Leite Coelho" FontSize="18" FontFamily="serif"/><Label Text="Prontuário: cb303142x" Style="{StaticResource Muted}"/></VerticalStackLayout></Border>
+  <Label Text="Equipe da adaptação" FontFamily="serif" FontSize="23"/>
+  <Border Padding="20">
+   <VerticalStackLayout Spacing="8">
+    <Label Text="Davi Leite Coelho" FontSize="18" FontFamily="serif"/>
+    <Label Text="Prontuário: CB303142X" Style="{StaticResource Muted}"/>
+    <Label Text="Matheus Penteado de Barros" FontSize="18" FontFamily="serif"/>
+   </VerticalStackLayout>
+  </Border>
+  <Label Text="Projeto original: Matheus Correia de França e Davi Leite Coelho." Style="{StaticResource Muted}"/>
   <Border Padding="20"><VerticalStackLayout Spacing="7"><Label Text="IFSP · Campus Cubatão" FontAttributes="Bold"/><Label Text="Programação para Dispositivos Móveis&#10;CBTPRDM · ADS 671" Style="{StaticResource Muted}"/><Label Text="Professor Wellington Tuler Moraes" Style="{StaticResource Muted}" FontSize="12"/></VerticalStackLayout></Border>
   <Label Text="DO SEU JEITO" Style="{StaticResource Eyebrow}" Margin="0,7,0,0"/><Label Text="Aparência" FontFamily="serif" FontSize="23"/>
   <Picker x:Name="ThemePicker" Title="Tema do aplicativo" SelectedIndexChanged="Theme_Changed" AutomationId="ThemePicker" TextColor="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}"><Picker.Items><x:String>Seguir o sistema</x:String><x:String>Tema claro</x:String><x:String>Tema escuro</x:String></Picker.Items></Picker>
